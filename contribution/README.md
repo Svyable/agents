@@ -29,3 +29,15 @@ python3 contribution/validate.py contribution/queue.json
 ```
 
 The existing repository CI runs the same checks. No new dependencies, services, credentials, scheduler or agent framework are needed. Expand to more repositories only once their actual access, policies, reproducibility and ownership are established.
+
+## Pinned reconnaissance inventory and lane planner
+
+`repositories.json` contains three confirmed public MV3 projects inspected at specific revisions (PM, Chat Command, Svenbot). These are source observations, not live health claims or a license clearance. The GitHub metadata did not report an SPDX license for PM or Chat Command; keep those unknown. Private, missing and unconfirmed repositories are excluded.
+
+Generate a deterministic preparation-only plan:
+
+```sh
+python3 contribution/plan.py contribution/repositories.json contribution/queue.json --lanes 10
+```
+
+One lane per repository, ready-packet review prioritized, with explicit deferrals at the lane cap. Active claims block the entire repository conservatively; stale packet pins and missing inventory block rather than silently changing targets. The plan never executes commands, creates a claim, edits a target or authorizes submission. Recheck default-branch heads before actual work: the planner compares stored pins only and has no network access. A repository without a packet receives reconnaissance, not an invented contribution. The current inventory is intentionally a small pilot, not a 50-repository fleet. Add more only after public visibility and actual files are confirmed.
