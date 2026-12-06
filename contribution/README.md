@@ -41,3 +41,14 @@ python3 contribution/plan.py contribution/repositories.json contribution/queue.j
 ```
 
 One lane per repository, ready-packet review prioritized, with explicit deferrals at the lane cap. Active claims block the entire repository conservatively; stale packet pins and missing inventory block rather than silently changing targets. The plan never executes commands, creates a claim, edits a target or authorizes submission. Recheck default-branch heads before actual work: the planner compares stored pins only and has no network access. A repository without a packet receives reconnaissance, not an invented contribution. The current inventory is intentionally a small pilot, not a 50-repository fleet. Add more only after public visibility and actual files are confirmed.
+
+## Environment handoffs and synthetic isolation rehearsal
+
+`environments.json` records browser-focused subsets of the inspected target CI recipes at the same pinned commits. Runtime majors, container tags and browser versions are not complete lockfiles; do not claim bit-for-bit reproducibility or full CI coverage. Recheck the source workflows and target policy before running any command. Some setup steps install packages or system dependencies; run only on approved disposable runners, not a personal machine or shared host.
+
+```sh
+python3 contribution/prepare.py contribution/repositories.json contribution/queue.json contribution/environments.json --lanes 10
+python3 contribution/rehearse.py --lanes 10
+```
+
+The first command produces a dry-run handoff with unique worktree, browser-profile, dependency-cache and evidence directory names. Commands are data, not executed; the report neither provisions an environment nor grants write/submission authority. Missing and stale recipes fail closed. The second command creates its own temporary synthetic Git repository, allocates detached worktrees serially, runs distinct marker writes concurrently with a barrier, verifies all lanes and the untouched baseline, removes worktrees and cleans up the temporary root. No target repository is cloned, no network is used and no browser is started. Git worktrees isolate working files, not processes, credentials or hostile code: real executions require separate sandboxed runners and explicit authorization. This is a ten-lane filesystem/coordination rehearsal, not a claim of ten deployed agents or measured browser throughput. CI runs the same rehearsal and seven added regression tests.

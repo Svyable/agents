@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "target": "Svyable/PM",
+      "base_sha": "2f460d0874fcb2fde639b0ce9bbdcdc5629e27f5",
+      "runtime": "Node.js 22",
+      "platform": "Ubuntu 24.04 / Xvfb",
+      "browser": "Playwright 1.65.2 bundled Chromium",
+      "workflow": ".github/workflows/browser-smoke.yml",
+      "setup": [
+        [
+          "npm",
+          "install",
+          "--no-save",
+          "--no-package-lock",
+          "playwright@1.65.2"
+        ],
+        [
+          "npx",
+          "playwright",
+          "install",
+          "--with-deps",
+          "chromium"
+        ]
+      ],
+      "checks": [
+        [
+          "node",
+          "--test",
+          "tests/mv3-lifecycle.test.mjs"
+        ],
+        [
+          "node",
+          "--test",
+          "tests/browser-diagnostics.test.mjs"
+        ],
+        [
+          "xvfb-run",
+          "-a",
+          "node",
+          "tests/browser-smoke.mjs"
+        ]
+      ],
+      "limitations": "Runtime major and browser package pin are observed; transitive dependencies and runner image are not digest-locked. --with-deps changes system packages; use a disposable runner.",
+      "source": "https://github.com/Svyable/PM/blob/2f460d0874fcb2fde639b0ce9bbdcdc5629e27f5/.github/workflows/browser-smoke.yml",
+      "execution_status": "not_run_by_this_tool"
+    },
+    {
+      "target": "Svyable/chat-command",
+      "base_sha": "75f4f69e5c695585e780ee1106efc1e3576a7821",
+      "runtime": "Node.js 22 (check job); browser container runtime supplied by image",
+      "platform": "mcr.microsoft.com/playwright:v1.65.2-noble",
+      "browser": "Playwright 1.65.2 bundled Chromium",
+      "workflow": ".github/workflows/ci.yml",
+      "setup": [
+        [
+          "npm",
+          "install",
+          "--no-save",
+          "--package-lock=false",
+          "playwright@1.65.2"
+        ]
+      ],
+      "checks": [
+        [
+          "npm",
+          "run",
+          "check"
+        ],
+        [
+          "npm",
+          "test"
+        ],
+        [
+          "node",
+          "scripts/sync-demo.mjs",
+          "--check"
+        ],
+        [
+          "node",
+          "tests/browser-smoke.mjs"
+        ]
+      ],
+      "limitations": "Run browser checks in the matching disposable container; image tag and transitive dependencies are not digest-locked. Do not use an authenticated profile.",
+      "source": "https://github.com/Svyable/chat-command/blob/75f4f69e5c695585e780ee1106efc1e3576a7821/.github/workflows/ci.yml",
+      "execution_status": "not_run_by_this_tool"
+    },
+    {
+      "target": "Svyable/svenbot",
+      "base_sha": "ca08f093422e7b465c931dc5751b8794928e97c3",
+      "runtime": "Python 3.13",
+      "platform": "Ubuntu / isolated virtual environment",
+      "browser": "Playwright Python 1.65.3 bundled Chromium",
+      "workflow": ".github/workflows/tests.yml",
+      "setup": [
+        [
+          "python",
+          "-m",
+          "pip",
+          "install",
+          "-e",
+          ".",
+          "playwright==1.65.3"
+        ],
+        [
+          "python",
+          "-m",
+          "playwright",
+          "install",
+          "--with-deps",
+          "chromium"
+        ]
+      ],
+      "checks": [
+        [
+          "python",
+          "extension/installed_extension_e2e.py",
+          "--report",
+          "dist/installed-extension-smoke.json"
+        ],
+        [
+          "python",
+          "extension/installed_bridge_e2e.py",
+          "--report",
+          "dist/installed-bridge-smoke.json"
+        ]
+      ],
+      "limitations": "Editable install executes build backend code. Review first; use a disposable runner and local synthetic bridge only. Runtime patch, transitive dependencies and runner image are not fully locked.",
+      "source": "https://github.com/Svyable/svenbot/blob/ca08f093422e7b465c931dc5751b8794928e97c3/.github/workflows/tests.yml",
+      "execution_status": "not_run_by_this_tool"
+    }
+  ]
+}
