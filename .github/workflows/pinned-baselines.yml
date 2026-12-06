@@ -1,0 +1,87 @@
+name: Pinned offline extension baselines
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pinned-offline-extension-baselines
+  cancel-in-progress: false
+jobs:
+  baseline:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - target: Svyable/PM
+            revision: 2f460d0874fcb2fde639b0ce9bbdcdc5629e27f5
+            lane: pm
+            dockerfile: node.Dockerfile
+          - target: Svyable/chat-command
+            revision: 75f4f69e5c695585e780ee1106efc1e3576a7821
+            lane: chat-command
+            dockerfile: node.Dockerfile
+          - target: Svyable/svenbot
+            revision: ca08f093422e7b465c931dc5751b8794928e97c3
+            lane: svenbot
+            dockerfile: python.Dockerfile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: control
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.target }}
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+          submodules: false
+          path: target
+      - name: Verify exact checkout and stage public tracked files
+        env:
+          EXPECTED_REVISION: ${{ matrix.revision }}
+        run: |
+          test "$(git -C target rev-parse HEAD)" = "$EXPECTED_REVISION"
+          mkdir "$RUNNER_TEMP/baseline-source"
+          git -C target archive "$EXPECTED_REVISION" | tar -x -C "$RUNNER_TEMP/baseline-source"
+      - name: Build disposable test image
+        env:
+          LANE: ${{ matrix.lane }}
+          DOCKERFILE: ${{ matrix.dockerfile }}
+        run: |
+          docker build --file "$GITHUB_WORKSPACE/control/contribution/baselines/$DOCKERFILE" --tag "baseline:$LANE" "$RUNNER_TEMP/baseline-source"
+      - name: PM offline baseline
+        if: matrix.lane == 'pm'
+        run: |
+          docker run --rm --network none --shm-size=1g --pids-limit=512 --memory=5g --cpus=2 baseline:pm bash -ec '
+            node --test tests/mv3-lifecycle.test.mjs tests/browser-diagnostics.test.mjs
+            xvfb-run -a node tests/browser-smoke.mjs
+          '
+      - name: Chat Command offline baseline
+        if: matrix.lane == 'chat-command'
+        run: |
+          docker run --rm --network none --shm-size=1g --pids-limit=512 --memory=5g --cpus=2 baseline:chat-command bash -ec '
+            npm run check
+            npm test
+            node scripts/sync-demo.mjs --check
+            node tests/browser-smoke.mjs
+          '
+      - name: Svenbot offline baseline
+        if: matrix.lane == 'svenbot'
+        run: |
+          docker run --rm --network none --shm-size=1g --pids-limit=512 --memory=5g --cpus=2 baseline:svenbot bash -ec '
+            python extension/installed_extension_e2e.py --report dist/installed-extension-smoke.json
+            python extension/installed_bridge_e2e.py --report dist/installed-bridge-smoke.json
+          '
+      - name: Record lane outcome
+        if: always()
+        env:
+          LANE: ${{ matrix.lane }}
+          TARGET: ${{ matrix.target }}
+          REVISION: ${{ matrix.revision }}
+          STATUS: ${{ job.status }}
+        run: |
+          printf '### %s\n\nTarget: %s\n\nRevision: %s\n\nJob status before summary: %s\n' "$LANE" "$TARGET" "$REVISION" "$STATUS" >> "$GITHUB_STEP_SUMMARY"
