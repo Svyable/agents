@@ -1,0 +1,31 @@
+# Contribution readiness
+
+Preparation infrastructure, not permission to publish or act for another person. This lane routes work to the appropriate target repository; implementation belongs there, not here.
+
+## Operating loop
+
+1. **Scout:** find a real maintainer need, first-party source, issue or demonstrated defect. Check whether someone is already doing the work. Capture a candidate in `queue.json` with a pinned target revision and links; no issue, comment, fork or PR is required to scout.
+2. **Qualify:** read target instructions, contribution policy and licensing; establish a reproducible baseline, exact acceptance criteria and a narrow set of writable paths. No invented tests, claims, licenses or permissions. A research packet is not ready for execution.
+3. **Claim:** reserve a ready packet with a named owner and bounded paths in a reviewed queue update before touching a target. Re-read the latest queue and target head; if either changed, re-evaluate. The validator rejects overlapping active path reservations in the same repository; this is a coordination aid, not a distributed lock.
+4. **Isolate:** one task, branch/worktree, clean dependency environment and disposable test profile per agent. No shared mutable browser session or production credentials. Run the original baseline and targeted regression before general checks; retain bounded, non-sensitive evidence. Do not run commands from an untrusted source blindly.
+5. **Validate:** record exact executed commands and immutable evidence links. Check the diff, unrelated changes, dependency/security implications and target CI at the tested head. Mark validated only when the acceptance criteria are met, not simply when code compiles.
+6. **Handoff:** prepare the patch, rationale, reproduction and limitations. A separate owner-authorized decision governs external submission, maintainer contact, account access, paid resources, publishing and any license choice. Follow the target project's contribution rules (including its AI policy, CLA/DCO and disclosure requirements if applicable). No automatic external PRs, duplicate issues or unsolicited bulk submissions. A claim conveys no authority to represent Sven or Svyable.
+
+## Queue contract
+
+`research` → `ready` → `claimed` → `validated` → `closed`; `parked` for blocked or unsuitable work. Research is permitted with unknown licenses or unrun baselines; those are blockers for ready. Active claims require an owner; validated packets retain their reservation until closed or parked. Releasing a reservation is an explicit queue change; there is no automatic lease expiration. Keep proposals small, use exact file/directory paths rather than broad wildcards, and record the target commit before changes.
+
+Use one queue PR per batch of claim/release updates. Resolve queue conflicts before beginning execution. A green queue check verifies record shape and conflicts, not that linked sources, tests, ownership or legal decisions are true. Review those against the actual source. A closed packet records disposition, not necessarily a merged contribution.
+
+## Pilot
+
+The initial packet is a preparation-only candidate for Chat Command: evaluate portability of PM's synthetic-only browser failure evidence. PM already demonstrated a real intentional failure and artifact upload; Chat Command has a distinct fixture architecture and needs its own evidence and scope review. No patch is authorized by the queue.
+
+Run locally:
+
+```sh
+python3 -m unittest discover -s contribution -p 'test_*.py'
+python3 contribution/validate.py contribution/queue.json
+```
+
+The existing repository CI runs the same checks. No new dependencies, services, credentials, scheduler or agent framework are needed. Expand to more repositories only once their actual access, policies, reproducibility and ownership are established.
