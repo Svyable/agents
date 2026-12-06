@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "repositories": [
+    {
+      "target": "Svyable/PM",
+      "base_sha": "2f460d0874fcb2fde639b0ce9bbdcdc5629e27f5",
+      "visibility": "public",
+      "manifest": "extension/manifest.json",
+      "workflows": [
+        ".github/workflows/browser-smoke.yml",
+        ".github/workflows/check.yml"
+      ],
+      "license": "unknown",
+      "notes": "Node 22, Playwright 1.65.2; disposable loopback Chromium fixtures; failure-evidence canary merged.",
+      "source": "https://github.com/Svyable/PM/tree/2f460d0874fcb2fde639b0ce9bbdcdc5629e27f5"
+    },
+    {
+      "target": "Svyable/chat-command",
+      "base_sha": "75f4f69e5c695585e780ee1106efc1e3576a7821",
+      "visibility": "public",
+      "manifest": "manifest.json",
+      "workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "license": "unknown",
+      "notes": "Node 22, Playwright 1.65.2 container; exact worker lifecycle regression; target AGENTS.md requires manual handoff.",
+      "source": "https://github.com/Svyable/chat-command/tree/75f4f69e5c695585e780ee1106efc1e3576a7821"
+    },
+    {
+      "target": "Svyable/svenbot",
+      "base_sha": "ca08f093422e7b465c931dc5751b8794928e97c3",
+      "visibility": "public",
+      "manifest": "extension/companion/manifest.json",
+      "workflows": [
+        ".github/workflows/tests.yml"
+      ],
+      "license": "Apache-2.0",
+      "notes": "Python 3.13, Playwright 1.65.3 declared in installed-extension job; extension and bridge E2E steps; inspect at pinned revision before any run.",
+      "source": "https://github.com/Svyable/svenbot/tree/ca08f093422e7b465c931dc5751b8794928e97c3"
+    }
+  ]
+}
