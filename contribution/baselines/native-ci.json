@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "kind": "observed-native-ci-not-central-replay",
+  "repositories": [
+    {
+      "target": "Svyable/PM",
+      "revision": "2f460d0874fcb2fde639b0ce9bbdcdc5629e27f5",
+      "runs": [
+        {
+          "workflow": "Validate PM extension",
+          "id": 47690933595,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "Browser smoke - real Chromium, mock ChatGPT page",
+          "id": 47690933493,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "target": "Svyable/chat-command",
+      "revision": "75f4f69e5c695585e780ee1106efc1e3576a7821",
+      "runs": [
+        {
+          "workflow": "Check and package",
+          "id": 46818798644,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "target": "Svyable/svenbot",
+      "revision": "ca08f093422e7b465c931dc5751b8794928e97c3",
+      "runs": [
+        {
+          "workflow": "tests",
+          "id": 47690264287,
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "central_replay_status": "not_run"
+}
