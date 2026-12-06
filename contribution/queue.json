@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "packets": [
+    {
+      "id": "chat-command-fixture-diagnostics",
+      "target": "Svyable/chat-command",
+      "base_sha": "75f4f69e5c695585e780ee1106efc1e3576a7821",
+      "state": "research",
+      "owner": null,
+      "write_paths": [
+        "tests/browser-diagnostics.mjs",
+        "tests/browser-diagnostics.test.js",
+        "tests/browser-smoke.mjs",
+        ".github/workflows/ci.yml",
+        "docs/QA.md"
+      ],
+      "problem": "Evaluate whether PM's bounded semantic failure evidence can be safely adapted to Chat Command's distinct offline fixture harness.",
+      "sources": [
+        "https://github.com/Svyable/PM/pull/19",
+        "https://github.com/Svyable/PM/actions/runs/47685761365",
+        "https://github.com/Svyable/chat-command/blob/75f4f69e5c695585e780ee1106efc1e3576a7821/.github/workflows/ci.yml"
+      ],
+      "policy": {
+        "status": "unchecked",
+        "url": "https://github.com/Svyable/chat-command/blob/75f4f69e5c695585e780ee1106efc1e3576a7821/AGENTS.md"
+      },
+      "license": {
+        "status": "unknown",
+        "evidence": []
+      },
+      "baseline": {
+        "status": "not_run",
+        "commands": [
+          "npm run check",
+          "npm test",
+          "node tests/browser-smoke.mjs"
+        ],
+        "evidence": []
+      },
+      "acceptance": [
+        "Confirm synthetic-only origin and frame boundaries in the target harness.",
+        "Reproduce the target baseline with pinned dependencies in an isolated profile.",
+        "Define a real deliberate-failure acceptance test before implementing anything.",
+        "Do not copy code until provenance and permission to reuse are verified."
+      ],
+      "validation": {
+        "status": "not_run",
+        "commands": [],
+        "evidence": []
+      },
+      "disposition": null
+    }
+  ]
+}

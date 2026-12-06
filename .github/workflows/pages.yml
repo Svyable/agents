@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validate contribution readiness packets
+        run: |
+          python3 -m unittest discover -s contribution -p 'test_*.py'
+          python3 contribution/validate.py contribution/queue.json
       - name: Generate and validate discovery surfaces
         run: |
           python3 scripts/build.py
