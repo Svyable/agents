@@ -23,6 +23,7 @@ jobs:
         run: |
           python3 -m unittest discover -s contribution -p 'test_*.py'
           python3 contribution/validate.py contribution/queue.json
+          python3 contribution/upstream.py contribution/upstream-targets.json
           python3 contribution/plan.py contribution/repositories.json contribution/queue.json --lanes 10 > "$RUNNER_TEMP/contribution-plan.json"
           python3 contribution/prepare.py contribution/repositories.json contribution/queue.json contribution/environments.json --lanes 10 > "$RUNNER_TEMP/contribution-environments.json"
       - name: Produce ten-lane synthetic rehearsal receipt
