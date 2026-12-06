@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -23,8 +25,14 @@ jobs:
           python3 contribution/validate.py contribution/queue.json
           python3 contribution/plan.py contribution/repositories.json contribution/queue.json --lanes 10 > "$RUNNER_TEMP/contribution-plan.json"
           python3 contribution/prepare.py contribution/repositories.json contribution/queue.json contribution/environments.json --lanes 10 > "$RUNNER_TEMP/contribution-environments.json"
-      - name: Rehearse ten isolated local work lanes
-        run: python3 contribution/rehearse.py --lanes 10
+      - name: Produce ten-lane synthetic rehearsal receipt
+        run: python3 contribution/evidence.py produce "$RUNNER_TEMP/isolation-receipt/receipt.json" --lanes 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isolation-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/isolation-receipt/receipt.json
+          retention-days: 3
+          if-no-files-found: error
       - name: Generate and validate discovery surfaces
         run: |
           python3 scripts/build.py
@@ -32,3 +40,22 @@ jobs:
           node --check docs/app.js
           node --check docs/experience.js
           git diff --exit-code -- index.html docs/index.html docs/agent-index.json docs/llms.txt llms.txt docs/sitemap.xml docs/robots.txt
+
+  verify-evidence:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: isolation-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/isolation-receipt
+      - name: Verify receipt and independently replay ten lanes
+        run: python3 contribution/evidence.py verify "$RUNNER_TEMP/isolation-receipt/receipt.json" --lanes 10
