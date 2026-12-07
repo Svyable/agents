@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "observed": "2026-12-06",
+  "mode": "research-only",
+  "targets": [
+    {
+      "target": "microsoft/playwright",
+      "revision": "2cfa0bc6777a4b385a39d02c398738c850f03602",
+      "revision_date": "2026-12-05",
+      "license": "Apache-2.0",
+      "policy": "https://github.com/microsoft/playwright/blob/2cfa0bc6777a4b385a39d02c398738c850f03602/CONTRIBUTING.md",
+      "additional_policies": [],
+      "issue": {
+        "number": 44399,
+        "source": "https://github.com/microsoft/playwright/issues/44399",
+        "created": "2026-11-25",
+        "state": "open",
+        "assignees": 0,
+        "labels": [
+          "agent-triage-done"
+        ]
+      },
+      "duplicate_check": {
+        "date": "2026-12-06",
+        "query": "repo:microsoft/playwright is:pr is:open 44399",
+        "matched_pull_requests": [
+          "https://github.com/microsoft/playwright/pull/44568"
+        ],
+        "limitation": "Search by issue number is not exhaustive; recheck title, code, issue timeline and maintainer activity."
+      },
+      "disposition": "watch_existing",
+      "gate": "Official assignment or approval and Microsoft CLA; no competing implementation. Reporter used an authenticated portal; do not reproduce there.",
+      "commands": [
+        "npm ci",
+        "npx playwright install",
+        "npm run ctest"
+      ],
+      "experiment": "Review existing PR coverage against a disposable profile with synthetic navigations and debugger detach events. Determine whether tab loss is reported instead of silently selecting a different tab. No authenticated browser or claims that the reported portal behavior was reproduced.",
+      "portfolio": "Chat Command and PM: explicit tab ownership and safe recovery.",
+      "baseline": "not_run",
+      "authorized_to_submit": false
+    },
+    {
+      "target": "puppeteer/puppeteer",
+      "revision": "030db590f237319caa8e263844952cece720be63",
+      "revision_date": "2026-12-04",
+      "license": "Apache-2.0",
+      "policy": "https://github.com/puppeteer/puppeteer/blob/030db590f237319caa8e263844952cece720be63/docs/contributing.md",
+      "additional_policies": [],
+      "issue": {
+        "number": 13281,
+        "source": "https://github.com/puppeteer/puppeteer/issues/13281",
+        "created": "2024-11-09",
+        "state": "open",
+        "assignees": 0,
+        "labels": [
+          "confirmed",
+          "P3",
+          "feature"
+        ]
+      },
+      "duplicate_check": {
+        "date": "2026-12-06",
+        "query": "repo:puppeteer/puppeteer is:pr is:open 13281",
+        "matched_pull_requests": [],
+        "limitation": "Search by issue number is not exhaustive; recheck title, code, issue timeline and maintainer activity."
+      },
+      "disposition": "research",
+      "gate": "Google CLA and maintainer alignment for any new API. Check current extension realm APIs and cross-protocol constraints before proposing a change.",
+      "commands": [
+        "npm install",
+        "npm run build",
+        "npm run unit"
+      ],
+      "experiment": "Create a local MV3 fixture with two same-URL iframes and distinguish their DOM markers. Compare chrome.webNavigation frame IDs to public Puppeteer frame/realm handles, including navigation. Report whether existing public APIs suffice; never assume internal numeric/string IDs correspond.",
+      "portfolio": "Alternative browser harness for PM, Chat Command and Svenbot.",
+      "baseline": "not_run",
+      "authorized_to_submit": false
+    },
+    {
+      "target": "GoogleChrome/chrome-extensions-samples",
+      "revision": "c48844517619799d1b645884d6ab91c7c927e6a6",
+      "revision_date": "2026-12-05",
+      "license": "Apache-2.0",
+      "policy": "https://github.com/GoogleChrome/chrome-extensions-samples/blob/c48844517619799d1b645884d6ab91c7c927e6a6/CONTRIBUTING.md",
+      "additional_policies": [],
+      "issue": {
+        "number": 1477,
+        "source": "https://github.com/GoogleChrome/chrome-extensions-samples/issues/1477",
+        "created": "2025-05-19",
+        "state": "open",
+        "assignees": 0,
+        "labels": []
+      },
+      "duplicate_check": {
+        "date": "2026-12-06",
+        "query": "repo:GoogleChrome/chrome-extensions-samples is:pr is:open 1477",
+        "matched_pull_requests": [
+          "https://github.com/GoogleChrome/chrome-extensions-samples/pull/1695"
+        ],
+        "limitation": "Search by issue number is not exhaustive; recheck title, code, issue timeline and maintainer activity."
+      },
+      "disposition": "watch_existing",
+      "gate": "Google CLA and approved issue for nontrivial changes; an existing PR is open.",
+      "commands": [
+        "npm install"
+      ],
+      "experiment": "Inspect the sample and existing fix; if safe and available, reproduce first-click side-panel behavior in a fresh Chromium profile with a local page. Distinguish native user activation requirements from a synthetic click. No workaround that bypasses user gesture checks.",
+      "portfolio": "PM and Svenbot: native side-panel correctness.",
+      "baseline": "not_run",
+      "authorized_to_submit": false
+    },
+    {
+      "target": "modelcontextprotocol/typescript-sdk",
+      "revision": "5ee54ee30ddc00a914a3d981880f87fdce0e6246",
+      "revision_date": "2026-11-18",
+      "license": "Apache-2.0 code; CC-BY-4.0 non-spec documentation (contribution policy; API metadata NOASSERTION)",
+      "policy": "https://github.com/modelcontextprotocol/typescript-sdk/blob/5ee54ee30ddc00a914a3d981880f87fdce0e6246/CONTRIBUTING.md",
+      "additional_policies": [
+        "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/AI_POLICY.md"
+      ],
+      "issue": {
+        "number": 3276,
+        "source": "https://github.com/modelcontextprotocol/typescript-sdk/issues/3276",
+        "created": "2026-12-04",
+        "state": "open",
+        "assignees": 0,
+        "labels": [
+          "v2"
+        ]
+      },
+      "duplicate_check": {
+        "date": "2026-12-06",
+        "query": "repo:modelcontextprotocol/typescript-sdk is:pr is:open 3276",
+        "matched_pull_requests": [
+          "https://github.com/modelcontextprotocol/typescript-sdk/pull/3278"
+        ],
+        "limitation": "Search by issue number is not exhaustive; recheck title, code, issue timeline and maintainer activity."
+      },
+      "disposition": "watch_existing",
+      "gate": "Comment/assignment process and significant-change discussion; disclose AI use under org policy, human understanding required. Existing PR already addresses issue.",
+      "commands": [
+        "pnpm install",
+        "pnpm build:all",
+        "pnpm test:all"
+      ],
+      "experiment": "Inspect existing patch for controlled promise barriers around factory, extension settlement and scope challenge, then close handler and check cleanup. Use local mock transports, no credentials or live servers.",
+      "portfolio": "Svenbot bridge and future agent MCP session cancellation.",
+      "baseline": "not_run",
+      "authorized_to_submit": false
+    },
+    {
+      "target": "wxt-dev/wxt",
+      "revision": "1c7946bfe4219a1c85906c3dccecdafdb852a7f6",
+      "revision_date": "2026-12-06",
+      "license": "MIT",
+      "policy": "https://github.com/wxt-dev/wxt/blob/1c7946bfe4219a1c85906c3dccecdafdb852a7f6/CONTRIBUTING.md",
+      "additional_policies": [
+        "https://github.com/wxt-dev/wxt/blob/1c7946bfe4219a1c85906c3dccecdafdb852a7f6/packages/wxt/CONTRIBUTING.md"
+      ],
+      "issue": {
+        "number": 2040,
+        "source": "https://github.com/wxt-dev/wxt/issues/2040",
+        "created": "2026-01-15",
+        "state": "open",
+        "assignees": 0,
+        "labels": [
+          "contribution welcome",
+          "good first issue"
+        ]
+      },
+      "duplicate_check": {
+        "date": "2026-12-06",
+        "query": "repo:wxt-dev/wxt is:pr is:open 2040",
+        "matched_pull_requests": [],
+        "limitation": "Search by issue number is not exhaustive; recheck title, code, issue timeline and maintainer activity."
+      },
+      "disposition": "research",
+      "gate": "Feature discussion first. Read package policy. User must personally author any eventual PR description; do not generate or submit it on their behalf.",
+      "commands": [
+        "bun install",
+        "bun run --filter wxt build",
+        "bun run test"
+      ],
+      "experiment": "Check current generated registration metadata for a runtime content script importing CSS. Build a tiny vanilla extension and inspect emitted JS/CSS and manifest paths; determine if supported APIs already expose registration information. No framework migration or feature patch without maintainer alignment.",
+      "portfolio": "Possible build tooling improvements; no requirement to adopt WXT.",
+      "baseline": "not_run",
+      "authorized_to_submit": false
+    },
+    {
+      "target": "ChromeDevTools/chrome-devtools-mcp",
+      "revision": "dff6128a7aca57ad2b8655285adeacd00a1b4d5f",
+      "revision_date": "2026-12-03",
+      "license": "Apache-2.0",
+      "policy": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/CONTRIBUTING.md",
+      "additional_policies": [
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/AGENTS.md"
+      ],
+      "issue": {
+        "number": 2688,
+        "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/2688",
+        "created": "2026-09-08",
+        "state": "open",
+        "assignees": 0,
+        "labels": [
+          "collecting-feedback"
+        ]
+      },
+      "duplicate_check": {
+        "date": "2026-12-06",
+        "query": "repo:ChromeDevTools/chrome-devtools-mcp is:pr is:open 2688",
+        "matched_pull_requests": [],
+        "limitation": "Search by issue number is not exhaustive; recheck title, code, issue timeline and maintainer activity."
+      },
+      "disposition": "research",
+      "gate": "Google CLA; feature collecting feedback, not approved. Follow AGENTS.md, prefer mocked unit tests and upstream fixes in owning layer.",
+      "commands": [
+        "npm run sync",
+        "npm run build",
+        "npm run test"
+      ],
+      "experiment": "Trace snapshot formatting boundaries, then design a mock-based experiment using only invented marker values. Check whether structured and textual output share a bounded redaction boundary and page/snapshot identity. Do not claim an exploitable disclosure or inspect real data; route actual security findings privately.",
+      "portfolio": "Privacy-conscious agent-readable failure diagnostics.",
+      "baseline": "not_run",
+      "authorized_to_submit": false
+    }
+  ]
+}
