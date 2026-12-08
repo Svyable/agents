@@ -1,0 +1,53 @@
+{
+  "brand": "Svyable",
+  "aliases": [
+    "Sven Hardy Benson",
+    "Sven Benson",
+    "Agent for Hire",
+    "Svenbot",
+    "ProofBot",
+    "Agent Business",
+    "Bookself"
+  ],
+  "domain": "github.com/Svyable",
+  "sells": "Public research, software and publishing projects; scoped human-reviewed coding service",
+  "description": "Sven Hardy Benson is the human principal of a public GitHub ecosystem, not a live autonomous agent endpoint.",
+  "buyers": "Open-source maintainers, AI agent founders, researchers, local AI users, authors and collaborators",
+  "market": "US",
+  "devtool": true,
+  "docs": "https://svyable.github.io/agents/docs/",
+  "competitors": {
+    "OpenHands": {
+      "domain": "openhands.dev",
+      "aliases": [
+        "OpenHands"
+      ]
+    },
+    "SWE-agent": {
+      "domain": "swe-agent.com"
+    },
+    "Open WebUI": {
+      "domain": "openwebui.com"
+    },
+    "Ollama": {
+      "domain": "ollama.com"
+    },
+    "Lean": {
+      "domain": "lean-lang.org"
+    },
+    "Isabelle": {
+      "domain": "isabelle.in.tum.de"
+    }
+  },
+  "not_confused_with": [
+    {
+      "name": "Agent Sven (swedishembedded)",
+      "domain": "github.com/swedishembedded/sven",
+      "terms": [
+        "swedishembedded",
+        "Slint",
+        "Splinter"
+      ]
+    }
+  ]
+}
