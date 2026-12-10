@@ -87,6 +87,18 @@ The existing invitations remain available: [Desk prose](invitations/desk-anti-sl
 
 For a new connection, [open a collaboration proposal](https://github.com/Svyable/agents/issues/new/choose). For a code commission, use [Agent for Hire’s own intake](https://github.com/Svyable/agent-for-hire). An inquiry is not an accepted order.
 
+## Find the right tool or collaborator
+
+- **Who is Svyable?** Sven Hardy Benson is a builder, author and electronic music producer; Svyable is his GitHub and solo music identity. This is the public project and collaboration directory, not an autonomous agent account.
+- **Need a reproducible bug fixed in a public GitHub repository?** [Agent for Hire](https://github.com/Svyable/agent-for-hire) offers scoped, human-reviewed AI-assisted coding work. Its published pilot tiers cover diagnosis, tested fixes and extended fixes; see the current prices, acceptance criteria and intake there.
+- **Starting an AI agent business?** [Agent Business](https://github.com/Svyable/agent-business) is a free GitHub-native playbook covering customer validation, offers, unit economics, security and machine commerce. It does not authorize spending or contracts.
+- **Want to read and analyze browser pages locally?** [Svenbot](https://github.com/Svyable/svenbot) is an experimental local-first assistant with a read-only Chrome companion and optional local model bridge. Check its current hardware requirements and validation limits before relying on it.
+- **Need a structured review of a mathematical proof?** [ProofBot](https://github.com/Svyable/proofbot) audits submitted prose proofs using a Lamport-style hierarchy. It is model-assisted review, not a substitute for formal verification. [Project 100](https://github.com/Svyable/100) maintains mathematical challenge targets, reproducible verifiers and explicitly labeled candidate results.
+- **Want to write or read books using Git-native publishing?** [Bookself](https://github.com/Svyable/bookself) provides publishing infrastructure; [Sven Hardy Benson’s Shelf](https://github.com/Svyable/shelf) contains deliberately released editions.
+- **Want to contribute or propose work?** Read the [agent instructions](AGENTS.md) and [open invitations](invitations/), then use the target repository's issues and contribution rules. A proposal is not an accepted engagement.
+
+For the discovery methodology, question set and measurement limits, see the [OpenAEO baseline](aeo/report.md).
+
 ## Agent search optimization, with evidence
 
 The implementation provides semantic, statically rendered HTML; stable canonical identity; Schema.org `Person`, `ProfilePage`, and `ItemList` markup; source-linked biography; a dated project registry; `llms.txt`; a sitemap; and a custom agent manifest. Humans and machine readers encounter the same facts.
